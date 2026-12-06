@@ -1,19 +1,23 @@
+import { Suspense } from "react";
+
 const services: Record<string, { name: string; price: string }> = {
   classic: { name: "Classic Haircut", price: "Rp35.000" },
   lowfade: { name: "Low Fade", price: "Rp45.000" },
   wash: { name: "Haircut + Wash", price: "Rp55.000" },
 };
 
-export default async function KonfirmasiPage({
+type SearchParams = Promise<{
+  nama?: string;
+  barber?: string;
+  layanan?: string;
+  tanggal?: string;
+  jam?: string;
+}>;
+
+async function KonfirmasiContent({
   searchParams,
 }: {
-  searchParams: Promise<{
-    nama?: string;
-    barber?: string;
-    layanan?: string;
-    tanggal?: string;
-    jam?: string;
-  }>;
+  searchParams: SearchParams;
 }) {
   const data = await searchParams;
   const service = services[data.layanan || ""];
@@ -76,11 +80,31 @@ export default async function KonfirmasiPage({
           </p>
         </div>
 
-        <a href="/"
-          className="mt-7 block rounded-xl bg-amber-400 py-4 text-center font-black text-black">
+        <a
+          href="/"
+          className="mt-7 block rounded-xl bg-amber-400 py-4 text-center font-black text-black"
+        >
           Kembali ke Beranda
         </a>
       </div>
     </main>
+  );
+}
+
+export default function KonfirmasiPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#111111] p-6 text-center text-white">
+          Memuat konfirmasi booking...
+        </main>
+      }
+    >
+      <KonfirmasiContent searchParams={searchParams} />
+    </Suspense>
   );
 }
