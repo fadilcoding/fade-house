@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 
-export default function BookingPage() {
+function BookingForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -62,9 +62,7 @@ export default function BookingPage() {
     }
   }
 
-  const hours = [
-    ...Array.from({ length: 15 }, (_, i) => i + 9),
-  ];
+  const hours = Array.from({ length: 15 }, (_, i) => i + 9);
 
   return (
     <main className="min-h-screen bg-[#111111] p-6 text-white">
@@ -115,13 +113,13 @@ export default function BookingPage() {
               className="w-full rounded-xl border border-white/10 bg-[#111111] p-3"
             >
               <option value="">Pilih layanan</option>
-<option value="classic">Classic Haircut - Rp35.000</option>
-<option value="lowfade">Low Fade - Rp45.000</option>
-<option value="wash">Haircut + Wash - Rp55.000</option>
-<option value="midfade">Mid Fade - Rp45.000</option>
-<option value="highfade">High Fade - Rp50.000</option>
-<option value="styling">Haircut + Styling - Rp65.000</option>
-<option value="massage">Pijat Kepala - Rp25.000</option>
+              <option value="classic">Classic Haircut - Rp35.000</option>
+              <option value="lowfade">Low Fade - Rp45.000</option>
+              <option value="wash">Haircut + Wash - Rp55.000</option>
+              <option value="midfade">Mid Fade - Rp45.000</option>
+              <option value="highfade">High Fade - Rp50.000</option>
+              <option value="styling">Haircut + Styling - Rp65.000</option>
+              <option value="massage">Pijat Kepala - Rp25.000</option>
             </select>
           </div>
 
@@ -176,5 +174,19 @@ export default function BookingPage() {
         </a>
       </div>
     </main>
+  );
+}
+
+export default function BookingPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#111111] p-6 text-center text-white">
+          Memuat halaman booking...
+        </main>
+      }
+    >
+      <BookingForm />
+    </Suspense>
   );
 }
